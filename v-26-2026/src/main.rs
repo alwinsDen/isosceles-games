@@ -1,6 +1,7 @@
 use crate::environment_tooling::camera_controls::camera_global_setup;
 #[cfg(debug_assertions)]
 use crate::utils::support_utils::dev_pointer_grip;
+use avian3d::prelude::*;
 use bevy::{
     DefaultPlugins,
     app::{App, Startup, Update},
@@ -14,6 +15,7 @@ mod utils;
 fn main() {
     let mut main_app = App::new();
     main_app.add_plugins(DefaultPlugins);
+    main_app.add_plugins(PhysicsPlugins::default());
     #[cfg(debug_assertions)]
     main_app.add_systems(Update, dev_pointer_grip);
     // global-camera is degined here.

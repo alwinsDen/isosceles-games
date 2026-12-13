@@ -28,12 +28,8 @@ fn add_people(mut commands: Commands) {
 
 fn greet_people(query: Query<&Name, With<Person>>, time: Res<Time>, mut timer: ResMut<GreetTimer>) {
     if timer.0.tick(time.delta()).just_finished() {
-        println!(
-            "WE just crossed repeated {:?} second loop.",
-            timer.0.duration()
-        );
-        for element in &query {
-            println!("Hello {}", element.0);
+        for _element in &query {
+            //println!("Hello {}", element.0);
         }
     }
 }
