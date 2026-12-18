@@ -1,5 +1,5 @@
 use bevy::{
-    asset::Assets, color::Color, ecs::system::{Commands, ResMut}, light::{PointLight, ShadowFilteringMethod}, mesh::{Mesh, Mesh3d}, pbr::{MeshMaterial3d, StandardMaterial}, shape::{Cuboid, Cylinder, Sphere}, transform::components::Transform,
+    asset::{AssetServer, Assets}, color::Color, ecs::system::{Commands, ResMut}, gltf::GltfAssetLabel, light::{PointLight, ShadowFilteringMethod}, mesh::{Mesh, Mesh3d}, pbr::{MeshMaterial3d, StandardMaterial}, shape::{Cuboid, Cylinder, Sphere}, transform::components::Transform, world_serialization::{WorldAssetRoot},
 };
 
 use avian3d::prelude::*;
@@ -11,6 +11,7 @@ pub fn scene(
     mut commands: Commands,
     mut meshes: ResMut<Assets<Mesh>>,
     mut materials: ResMut<Assets<StandardMaterial>>,
+    asset_server: ResMut<AssetServer>
 ) {
     commands.spawn((
         RigidBody::Static,
@@ -47,5 +48,13 @@ pub fn scene(
     commands.spawn((
     	Mesh3d(meshes.add(Cuboid::new(0.2,0.5,0.2))),
      	// Transform::from()
+    ));
+    commands.spawn((
+        WorldAssetRoot(asset_server.load(
+            GltfAssetLabel::Scene(0).from_asset("environment/LowPolyTrunk_v1.glb"),
+        )),
+        Transform::from_xyz(2.0, 0.0, 0.0),
+        Collider::cylinder(0.2, 1.),
+        RigidBody::Static
     ));
 }
