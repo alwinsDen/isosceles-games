@@ -5,7 +5,7 @@ Bevy game monorepo (`isosceles-games`). Rust workspace, edition 2024, resolver "
 ## Commands
 - Build/check workspace: `cargo build` / `cargo check`
 - Run the game: `cargo run -p v-26-2026`
-- Run the Tauri desktop app: `TAURI_APP_PATH=isosceles-desktop-system cargo tauri dev` — from repo **root**, not the crate dir (`tauri.conf.json` paths are root-relative; `beforeDevCommand` runs `trunk serve` for `isosceles-desktop-ui` on port 1420). Requires the Tauri CLI: `cargo install tauri-cli`.
+- Run the Tauri desktop app: `TAURI_APP_PATH=isosceles-desktop-system cargo tauri dev` — from repo **root**, not the crate dir (`tauri.conf.json` paths are root-relative; `beforeDevCommand` runs `trunk serve` for `isosceles-desktop-ui` on port 1420). Requires the Tauri CLI: `cargo install tauri-cli --version ^2 --locked` (repo is Tauri **v2**; an unpinned install pulls a 3.0 alpha built for Tauri v3). There is no Homebrew formula for tauri-cli.
 - Install CLI system-wide (debug build): `cargo install --path isosceles-cli --debug`
 - Tests (unit only, no integration suites): `cargo test -p isosceles-core` / `cargo test -p isosceles-cli`
 - No CI, no linters. Formatting: plain `rustfmt.toml`, except the Leptos UI crate which is formatted with `leptosfmt` (install: `cargo install leptosfmt`; wired into rust-analyzer via `rust-analyzer.toml`).
