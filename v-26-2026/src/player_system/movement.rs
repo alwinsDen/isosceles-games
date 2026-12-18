@@ -2,7 +2,6 @@ use avian3d::prelude::*;
 use bevy::{
     camera::Camera3d,
     ecs::{
-        component::Component,
         query::With,
         system::{Query, Res, Single},
     },
@@ -11,8 +10,7 @@ use bevy::{
     transform::components::Transform,
 };
 
-#[derive(Component, Default)]
-pub struct Player;
+use crate::components::Player;
 
 const MOVE_SPEED: f32 = 6.0;
 const JUMP_SPEED: f32 = 3.0;

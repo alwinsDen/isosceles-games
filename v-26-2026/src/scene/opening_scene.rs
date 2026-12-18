@@ -1,17 +1,11 @@
 use bevy::{
-    asset::Assets,
-    color::Color,
-    ecs::system::{Commands, ResMut},
-    light::{PointLight, ShadowFilteringMethod},
-    mesh::{Mesh, Mesh3d},
-    pbr::{MeshMaterial3d, StandardMaterial},
-    shape::{Cuboid, Cylinder},
-    transform::components::Transform,
+    asset::Assets, color::Color, ecs::system::{Commands, ResMut}, light::{PointLight, ShadowFilteringMethod}, mesh::{Mesh, Mesh3d}, pbr::{MeshMaterial3d, StandardMaterial}, shape::{Cuboid, Cylinder, Sphere}, transform::components::Transform,
 };
 
 use avian3d::prelude::*;
 
-use crate::player::movement::Player;
+use crate::components::{Pickup, Player};
+
 
 pub fn scene(
     mut commands: Commands,
@@ -40,5 +34,18 @@ pub fn scene(
         Mesh3d(meshes.add(Cuboid::new(0.5, 0.5, 0.5))),
         MeshMaterial3d::<StandardMaterial>(materials.add(Color::srgb_u8(255, 0, 0))),
         Transform::from_xyz(0., 3., 0.),
+    ));
+    commands.spawn((
+    	Pickup,
+    	Mesh3d(meshes.add(Sphere::new(0.2))),
+     	MeshMaterial3d::<StandardMaterial>(materials.add(Color::WHITE)),
+      	Transform::from_xyz(1., 0.5, 0.),
+       	RigidBody::Static,
+        Collider::sphere(0.2),
+        CollisionEventsEnabled
+    ));
+    commands.spawn((
+    	Mesh3d(meshes.add(Cuboid::new(0.2,0.5,0.2))),
+     	// Transform::from()
     ));
 }
